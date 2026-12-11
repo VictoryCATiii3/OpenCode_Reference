@@ -1,0 +1,42 @@
+ {
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "local-llama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Local llama.cpp",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "sk-dummy"
+      },
+      "models": {
+        "inkling-2-mini": {
+          "name": "Inkling 2 Mini (llama-server)",
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          }
+        }
+      }
+    }
+  },
+  "model": "local-llama/inkling-2-mini",
+  "mcp": {
+    "blender": {
+      "type": "local",
+      "command": ["uvx", "mcp-for-blender"],
+      "enabled": true
+    }
+  },
+  "permission": {
+    "bash": "deny",
+    "edit": "ask",
+    "external_directory": "deny",
+    "webfetch": "deny",
+    "websearch": "deny",
+    "blender_*": "ask"
+  }
+}
